@@ -1,40 +1,38 @@
 ---
 name: detail-goal
-description: "Plan a goal collaboratively: discuss scope, acceptance criteria and affected repositories, then record the approved plan in a single GOAL.md. Use to plan, detail or scope a goal."
+description: "Plan a goal collaboratively: agree on scope, get approval, register its ticket and record GOAL.md. Use to plan, detail or scope a goal."
 ---
 
-Read the Area `AGENTS.md` before planning: it defines where goals live and holds the Area's Git and external tracker rules.
+Read the Area `AGENTS.md` first. Its folder, Git and tracker rules take precedence.
 
-Record the plan only after the user approves it or explicitly asks for a draft; a draft is not approval to implement.
+## 1. Detail the goal
 
-## Resolve and discuss
+Identify the project, source ticket and repositories. Read existing plans, code and notes; if the project does not exist, ask. Define objective, scope and exclusions, acceptance criteria, branch bases, dependencies, verification and open questions. Reuse existing plans without losing progress.
 
-- Identify the project, the goal and its source ticket (if any), and the affected repositories. Read existing plans, code and notes before proposing anything.
-- If the goal already exists, update its plan; never overwrite recorded progress.
-- Agree on scope and out-of-scope, acceptance criteria, dependencies and how the result will be verified. Record open questions instead of guessing.
+## 2. Request approval
 
-## Record the plan
+Present the plan and, if applicable, the ticket content using the Area's templates. Obtain explicit approval for both the plan and the external change; one does not imply the other. Scope changes need new approval.
 
-Create the goal folder where the Area `AGENTS.md` defines it; if the project does not exist yet, stop and ask. Write a single `GOAL.md` with:
+## 3. Register the ticket
+
+Skip if the Area has no tracker. After approval, update the source ticket or search for a match before creating one. Keep its full identifier and URL. Report missing access or authorization as blockers; never invent an id.
+
+## 4. Record the local goal
+
+Use the ticket's full id in the folder name, following the Area's convention; without a tracker, use its local naming rules. Write one `GOAL.md` with:
 
 - Objective and source ticket
-- Scope and out-of-scope
+- Scope and exclusions
 - Acceptance criteria
-- Repositories and branch base
-- Dependencies
-- Verification
-- Open questions
+- Repositories and branch bases
+- Dependencies, verification and open questions
 
-Do not split the goal into task files. How the work is broken down and ordered is decided during execution, following the Area commit rules.
+Record approval as `Approved: <YYYY-MM-DD> — <user approval reference>`; append a new line for scope changes. Do not create task files.
 
-When the user approves the plan, add `Approved: <YYYY-MM-DD> — <reference to the user's approval>` to `GOAL.md`. Never add it without an explicit approval. A scope change needs a new approval line.
+Write an unapproved draft only when requested. If a draft or Area rules require recording before ticket creation, mark the id provisional and reconcile it once the ticket exists; do not hand it off as ready for execution.
 
-## External tracker
-
-Skip this if the Area `AGENTS.md` names no external tracker.
-
-Otherwise, once the plan is approved, record it in that tool using the Area's ticket templates and rules: update the source ticket if there is one, or create a new one. Show the user the content before creating or changing anything.
+For an existing or provisional folder, rename it to match the ticket, preserving contents and progress. Stop on ambiguous ids, an existing destination or active agents/services at the old path. Repair moved worktrees with `git worktree repair`, verify branches, HEADs and uncommitted changes, update local path references and clear the provisional marker.
 
 ## Handoff
 
-Planning ends here: do not create branches, write code or start implementation. Report the `GOAL.md` path, whether the plan is approved or still a draft, open questions and any external change made (such as a ticket created or updated). Implementation starts with `work-on-goal` when the user asks for it.
+Report the final path, approval status, open questions, blockers and external changes. Do not create branches or implement: execution starts with `work-on-goal` when requested.
