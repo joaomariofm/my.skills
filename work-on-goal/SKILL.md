@@ -23,6 +23,6 @@ This is the entry point for implementation. It does not plan: a goal without an 
 Give the user a short summary (goal, repositories, what exists and what is missing), then continue without asking again:
 
 1. `set-up-goal` for any repository without a worktree or with an incomplete setup.
-2. `coordinate-goal`, with this session as the manager.
+2. `coordinate-goal`, with this session as the manager; complete its agent/tab naming and verification before delegating.
 
 Push, pull requests, merges, tracker updates and deploys each need explicit user approval.

@@ -16,7 +16,10 @@ At most one worker writes in a worktree at a time.
 
 - Read the goal's `GOAL.md`. It must have an `Approved:` line and its worktrees must exist (`set-up-goal`). Otherwise stop and say what is missing.
 - This session must run inside Herdr (`HERDR_ENV=1`); `herdr --skill` prints the CLI reference.
-- Name this session so workers can reach it: `herdr agent rename "$HERDR_PANE_ID" manager-<goal-id>`. Agent names start with a letter and have at most 32 characters: use a short goal id, such as the ticket number.
+- Before delegating, name both this session's agent and tab `manager-<goal-id>` (at most 32 characters):
+  - `herdr agent rename "$HERDR_PANE_ID" manager-<goal-id>`
+  - `herdr tab rename "$HERDR_TAB_ID" manager-<goal-id>`
+- Verify the agent's `name` with `herdr agent get "$HERDR_PANE_ID"` and the tab's `label` with `herdr tab get "$HERDR_TAB_ID"`. Stop if either differs or a command fails; never fall back to the focused tab.
 - Run `herdr agent list`. If workers for this goal are already running (for example, after a restart), continue with them instead of starting new ones.
 
 ## Delegate
