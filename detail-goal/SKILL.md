@@ -3,11 +3,9 @@ name: detail-goal
 description: "Plan a goal collaboratively: discuss scope, acceptance criteria and affected repositories, then record the approved plan in a single GOAL.md. Use to plan, detail or scope a goal."
 ---
 
-# Detail Goal
-
-Conversation first. Discuss scope and acceptance criteria before writing anything. Record the plan only after the user approves it or explicitly asks for a draft; a draft is not approval to implement.
-
 Read the Area `AGENTS.md` before planning: it defines where goals live and holds the Area's Git and external tracker rules.
+
+Record the plan only after the user approves it or explicitly asks for a draft; a draft is not approval to implement.
 
 ## Resolve and discuss
 
