@@ -48,5 +48,6 @@ When every delivery is accepted:
 
 - Close the worker tabs this session created (`herdr tab close <tab-id>`, with the id from `tab create` or `herdr tab list`). Never close tabs you did not create.
 - Report to the user, per acceptance criterion, whether it was verified and how, or what still needs manual verification. Add the commits per repository and open risks.
+- If running or testing hit something the Area development docs or setup profiles got wrong or missed, propose the fix to the user.
 
 Push, pull requests, merges, tracker updates and deploys each need explicit user approval. No destructive database operations.
