@@ -12,6 +12,7 @@ Close a sprint only when the user says it is finished or explicitly approves the
 - A sprint is a project folder `~/Documents/1. Projects/<prefix>-sprint-<N>/` with a `.project.yml` (`name`, `title`, `status: active`, `kind: sprint`, `areas: [<Area>]`). Its goals are subfolders, each with its own `worktrees/`.
 - The Area sees its active projects through links in `~/Documents/1. Projects/.area-index/<Area>/<project>`, pointing to the project folder.
 - Closed sprints go to `~/Documents/4.Archive/<Area>/<sprint>`.
+- Individually archived unfinished goals follow `archive-goal` and the Area archive root, normally `<archive-root>/goals/<project>/<goal>`. They are not completed goals. Preserve the sprint's `ARCHIVED-GOALS.md` links; do not merge those archives into the sprint or treat their retained branches as cleanup leftovers.
 
 ## Ownership
 
@@ -20,7 +21,7 @@ Only the user's own work is touched. Resolve the current user with `gh api user 
 ## 1. Inventory
 
 - Find the active sprint (`status: active`, `kind: sprint`). If more than one is active, ask.
-- List its goals and read each `GOAL.md` (source ticket and tracker).
+- List its goals and read each `GOAL.md` (source ticket and tracker), plus `ARCHIVED-GOALS.md` if present. Already archived goals stay archived; do not carry them over or resume them. If a goal is only marked archived in place, follow `archive-goal` with approved preservation/cleanup before moving the sprint.
 - Map every worktree of the Area repositories (`git worktree list`) to a goal of this sprint. Report any worktree outside a goal and ask before treating it.
 
 ## 2. Carry-over and finished goals
@@ -58,7 +59,7 @@ Follow the Area tracker rules. Only with the user's go-ahead, close or move the 
 
 Clean what the closed sprint left in each Git repository of the Area, using its goal ids. When running alone, read the ids from the archived sprint and the active next sprint (goal folder names and `GOAL.md` ticket links).
 
-- **Protected:** `develop`, `staging`, `master`, `main` and `development`; branches of the next sprint or of carry-over goals; branches checked out by worktrees that stay. Match ids only as whole tokens: `1028` must not match `10283`.
+- **Protected:** `develop`, `staging`, `master`, `main` and `development`; branches of the next sprint or of carry-over goals; branches checked out by worktrees that stay; branches retained by an individual goal archive (consult `ARCHIVED-GOALS.md` and its archive records). An unfinished archived branch requires separate exact deletion approval, not closed-sprint cleanup. Match ids only as whole tokens: `1028` must not match `10283`.
 - **Inventory:** `git fetch origin --prune` (only if the Area allows remote Git), `git worktree list` and `git branch -vv`. A `prunable` worktree may be a moved carry-over goal not yet repaired: repair it first, and only then run `git worktree prune`.
 - **Worktrees:** remove a leftover closed-sprint worktree only if `git status --short` is empty; otherwise stop and ask.
 - **Local branches:** delete the user's closed-sprint branches with `git branch -d`. If it refuses only because the work was squash- or rebase-merged, use `git branch -D` when `gh` confirms the user's PR on that branch was merged and the branch tip is the PR head or contained in it. Otherwise keep the branch and report why.

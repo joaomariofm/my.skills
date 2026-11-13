@@ -5,7 +5,7 @@ description: "Clean up a goal after its work is merged: remove its worktrees and
 
 Read the Area `AGENTS.md` first: it defines where goals and source repositories live and the Area's Git rules (remote policy, base branch).
 
-Clean up only when the user says the goal was merged or explicitly approves the cleanup.
+Clean up only when the user says the goal was merged or explicitly approves the cleanup. For unfinished work that is transferred, cancelled or abandoned, use `archive-goal` instead: preserve and restore-test local state, and never mark a handoff as completed.
 
 ## Resolve the goal
 
