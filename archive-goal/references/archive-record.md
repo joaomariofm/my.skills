@@ -25,7 +25,7 @@ Do not run old tests, migrations, services or deployment commands merely to insp
 
 ## Verification and unresolved work
 - Verified results, exact commits and who verified them:
-- Worker-reported results not independently verified:
+- Reported results not independently verified:
 - Known failures, safety limitations and external state not verified:
 
 ## Execution stopped

@@ -5,7 +5,7 @@ description: "Address open review comments on a goal's pull request: classify ea
 
 Read the Area `AGENTS.md` first: it holds the Area's Git, commit and pull request rules.
 
-Work in the goal's worktree for the PR branch. If a worker is writing there, coordinate with the goal's manager first: only one writer per worktree.
+Work in the goal's worktree for the PR branch. If another session is writing there, stop and ask the user first.
 
 The user's request to address the PR comments authorizes pushing to that PR branch, replying and resolving its threads. A request to test or to work on the goal does not.
 

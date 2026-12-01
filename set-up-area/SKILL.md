@@ -119,7 +119,7 @@ Create `<DESKTOP>/<Area>/AGENTS.md` if missing. Include:
 - Area overview
 - repository/worktree layout
 - external integration rules
-- worker rules
+- work rules
 
 External integration rules should be Area-specific. Defaults:
 
@@ -131,8 +131,8 @@ Keep the generic rules consistent:
 
 - External descriptions include only Summary, Scope, Acceptance Criteria by default.
 - Do not include local filesystem paths or internal implementation task details in external tickets/issues.
-- Workers commit completed logical changes with Conventional Commits.
-- Workers do not push unless instructed.
+- Commit completed logical changes with Conventional Commits.
+- Do not push unless instructed.
 
 Do not overwrite an existing `AGENTS.md`; inspect and edit only if requested.
 

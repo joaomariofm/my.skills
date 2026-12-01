@@ -9,7 +9,7 @@ Read the Area `AGENTS.md` first: it points to the Area development docs, the sou
 
 - Run from the goal's worktree. Use the stable source repository only when the user explicitly asks for a run outside a goal.
 - Start every process the docs list for the requested app, not just one of them.
-- This session must run inside Herdr (`HERDR_ENV=1`); `herdr --skill` prints the CLI reference.
+- Inside Herdr (`HERDR_ENV=1`), run each service in its own Herdr tab as below; `herdr --skill` prints the CLI reference. Outside Herdr, use the harness's own way of running long-lived processes and keep the same inspect, readiness and report rules.
 
 ## Inspect first
 

@@ -280,23 +280,23 @@ Pull requests:
 - PR descriptions should be concise and should not reference local planning paths.
 - Link the PR in the local goal/coordination docs when created.
 
-## Worker Rules
+## Work Rules
 
-When working as a goal worker in this Area:
+When working on a goal in this Area:
 
-1. Work only on the assigned task, assigned repo, and assigned worktree.
+1. Work only within the goal's approved scope and its worktrees.
 2. Make the requested changes in small logical steps.
 3. Verify changes as much as reasonably possible before reporting completion.
-4. Commit each completed logical change before reporting \`done\`.
+4. Commit each completed logical change.
 5. Use Conventional Commits, for example \`fix(scope): summary\`, \`feat(scope): summary\`, \`test(scope): summary\`, or \`chore(scope): summary\`.
 6. If more changes are needed after a commit, continue with another logical commit.
-7. Do not push unless the manager or user explicitly instructs you to push.
+7. Do not push unless the user explicitly instructs you to push.
 8. Never force-push.
 9. Never add \`Co-Authored-By\` trailers.
-10. Do not touch unrelated files, unrelated task docs, unrelated repos, or stable repos under \`./repositories/\` unless explicitly instructed.
-11. If blocked or unsure, stop, leave any unsafe partial work uncommitted, write a report, and notify the manager with \`blocked\`.
+10. Do not touch unrelated files, unrelated goals, unrelated repos, or stable repos under \`./repositories/\` unless explicitly instructed.
+11. If blocked or unsure, stop, leave any unsafe partial work uncommitted, and report to the user.
 12. If tests/checks cannot run, explain why in the report.
-13. Include commit hashes, verification results, and any remaining risks in the worker report.
+13. Include commit hashes, verification results, and any remaining risks in the report.
 EOF
   created+=("AGENTS.md: $path")
 }

@@ -13,7 +13,7 @@ Present source/destination paths, snapshot exclusions, shutdown and cleanup acti
 
 ## 2. Stop execution
 
-Stop only identified goal workers/services and verify no background task is writing to the worktrees. Do not close another manager's tabs or delete service data without approval.
+Stop only this goal's identified agent sessions and services, and verify no background task is writing to the worktrees. Do not close other goals' sessions or tabs, or delete service data, without approval.
 
 ## 3. Preserve and verify
 
