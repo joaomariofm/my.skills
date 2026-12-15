@@ -5,7 +5,7 @@ description: "Close a finished sprint: carry the user's open goals to the next s
 
 Read the Area `AGENTS.md` first: it defines where projects and goals live, the Area's tracker and its Git rules. Local-only repositories never fetch, push or delete remote branches.
 
-Close a sprint only when the user says it is finished or explicitly approves the close. Run the whole procedure in one go; do not stop after the archive. If the sprint is already archived and the user only asks to clean its branches, run only step 8.
+Close a sprint only when the user says it is finished or explicitly approves the close. Run the whole procedure in one go; do not stop after the archive. If the sprint is already archived and the user only asks to clean its branches, run only step 9.
 
 ## Layout
 
@@ -50,12 +50,23 @@ For each finished goal, follow `clean-up-goal`. The goal folder stays in the spr
 
 Follow the Area tracker rules. Only with the user's go-ahead, close or move the user's own tickets, and only when the ticket matches the one in `GOAL.md` exactly. If the tracker has no sprint or cycle to move a ticket to, do not invent one; say so in the report.
 
-## 7. Archive
+## 7. Delivery report
+
+Before the archive, report the points each developer delivered in the sprint, so the user can compare their own pace with the team's. Read only; change nothing in the tracker.
+
+- Take every story in the sprint's tracker iteration (all pages), with owners, estimate and workflow state.
+- **Delivered** means work the developers finished, even if QA may still send it back: `Done`, `Ready for Production`, the testing states (`In Testing`) and the ready-for-test states (`Ready for test [Dev]`, `Ready for test [Stg]`). Not delivered: `PR Review`, `In Development`, `Bug Fix Required`, `Blocked`, `New`, `Planned`, `Backlog`, and archived stories.
+- A story with several owners splits its estimate equally between them.
+- Per developer, report the delivered stories and points, ranked by points, with the user's row marked. Also give the delivered stories without an estimate (they lower that person's total) and the points left out in `PR Review`.
+- State the limits: only stories in this iteration count, and a story started in an earlier sprint counts whole here.
+- Save the table as `SPRINT-REPORT.md` in the sprint folder, so it is archived with the sprint.
+
+## 8. Archive
 
 - No `worktrees/` may remain inside the sprint folder. Otherwise finish that goal's cleanup or carry it over.
 - Set the sprint's `.project.yml` to `status: completed`, move the folder to `~/Documents/4.Archive/<Area>/`, and remove its link from the Area index.
 
-## 8. Clean repositories
+## 9. Clean repositories
 
 Clean what the closed sprint left in each Git repository of the Area, using its goal ids. When running alone, read the ids from the archived sprint and the active next sprint (goal folder names and `GOAL.md` ticket links).
 
@@ -67,4 +78,4 @@ Clean what the closed sprint left in each Git repository of the Area, using its 
 
 ## Report
 
-Report the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
+Report the delivery report summary, the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
