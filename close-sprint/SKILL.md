@@ -29,7 +29,7 @@ Only the user's own work is touched. Resolve the current user with `gh api user 
 
 Ask which goals stay open if the user has not said. Check them in the tracker named by `GOAL.md`, and report any other goal whose ticket is still open before treating it as finished. Match ticket ids exactly: a GitHub number is not a Shortcut or Linear id.
 
-Retro: present the open retro points to the user and settle them one topic at a time, in the order the user picks. For each item the user decides: resolve it now (the change it asks for, with the approvals that change needs), carry it to the next sprint, or drop it. Check items in the sprint's `RETRO.md` and record the outcome on the item; update a topic's status when all its items are settled. Items under "verification in the next sprint" carry over unless verified now. Carried items go into the next sprint's `RETRO.md`, created after step 3, with a link back to the archived retro. Never resolve, carry or drop an item without the user's decision.
+Retro: the retro is settled at this close, never carried to the next sprint; the next sprint keeps its own retro, written while it runs. Present the open retro points to the user and settle them one topic at a time, in the order the user picks. For each item the user decides: resolve it now (the change it asks for, with the approvals that change needs), turn the remaining work into a tracker issue (with the user's approval), or drop it. Check items in the sprint's `RETRO.md` and record the outcome on the item; mark each topic resolved when all its items are settled. Never resolve, open an issue for or drop an item without the user's decision.
 
 ## 3. Next sprint
 
@@ -82,4 +82,4 @@ Clean what the closed sprint left in each Git repository of the Area, using its 
 
 ## Report
 
-Report the delivery report summary, the retro points with their outcome (resolved, carried or dropped), the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
+Report the delivery report summary, the retro points with their outcome (resolved, tracker issue or dropped), the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
