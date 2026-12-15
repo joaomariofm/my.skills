@@ -9,7 +9,7 @@ Close a sprint only when the user says it is finished or explicitly approves the
 
 ## Layout
 
-- A sprint is a project folder `~/Documents/1. Projects/<prefix>-sprint-<N>/` with a `.project.yml` (`name`, `title`, `status: active`, `kind: sprint`, `areas: [<Area>]`). Its goals are subfolders, each with its own `worktrees/`.
+- A sprint is a project folder `~/Documents/1. Projects/<prefix>-sprint-<N>/` with a `.project.yml` (`name`, `title`, `status: active`, `kind: sprint`, `areas: [<Area>]`). Its goals are subfolders, each with its own `worktrees/`. Problems found during the sprint are kept in its `RETRO.md`, one section per topic with `- [ ]` items to settle at the close.
 - The Area sees its active projects through links in `~/Documents/1. Projects/.area-index/<Area>/<project>`, pointing to the project folder.
 - Closed sprints go to `~/Documents/4.Archive/<Area>/<sprint>`.
 - Individually archived unfinished goals follow `archive-goal` and the Area archive root, normally `<archive-root>/goals/<project>/<goal>`. They are not completed goals. Preserve the sprint's `ARCHIVED-GOALS.md` links; do not merge those archives into the sprint or treat their retained branches as cleanup leftovers.
@@ -23,10 +23,13 @@ Only the user's own work is touched. Resolve the current user with `gh api user 
 - Find the active sprint (`status: active`, `kind: sprint`). If more than one is active, ask.
 - List its goals and read each `GOAL.md` (source ticket and tracker), plus `ARCHIVED-GOALS.md` if present. Already archived goals stay archived; do not carry them over or resume them. If a goal is only marked archived in place, follow `archive-goal` with approved preservation/cleanup before moving the sprint.
 - Map every worktree of the Area repositories (`git worktree list`) to a goal of this sprint. Report any worktree outside a goal and ask before treating it.
+- Read the sprint's `RETRO.md`, if present, and list its open retro points: every unchecked item and every topic whose status is still open.
 
-## 2. Carry-over and finished goals
+## 2. Carry-over, finished goals and retro
 
 Ask which goals stay open if the user has not said. Check them in the tracker named by `GOAL.md`, and report any other goal whose ticket is still open before treating it as finished. Match ticket ids exactly: a GitHub number is not a Shortcut or Linear id.
+
+Retro: present the open retro points to the user and settle them one topic at a time, in the order the user picks. For each item the user decides: resolve it now (the change it asks for, with the approvals that change needs), carry it to the next sprint, or drop it. Check items in the sprint's `RETRO.md` and record the outcome on the item; update a topic's status when all its items are settled. Items under "verification in the next sprint" carry over unless verified now. Carried items go into the next sprint's `RETRO.md`, created after step 3, with a link back to the archived retro. Never resolve, carry or drop an item without the user's decision.
 
 ## 3. Next sprint
 
@@ -64,6 +67,7 @@ Before the archive, report what each person delivered in the sprint, so the user
 ## 8. Archive
 
 - No `worktrees/` may remain inside the sprint folder. Otherwise finish that goal's cleanup or carry it over.
+- Every open retro point has a decision (step 2). Otherwise ask before archiving.
 - Set the sprint's `.project.yml` to `status: completed`, move the folder to `~/Documents/4.Archive/<Area>/`, and remove its link from the Area index.
 
 ## 9. Clean repositories
@@ -78,4 +82,4 @@ Clean what the closed sprint left in each Git repository of the Area, using its 
 
 ## Report
 
-Report the delivery report summary, the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
+Report the delivery report summary, the retro points with their outcome (resolved, carried or dropped), the archived sprint, the next sprint and its carry-over goals (with their repaired worktrees), the cleaned goals, tracker changes, per repository the worktrees and branches removed or kept (with the reason), and what was left to its owners.
