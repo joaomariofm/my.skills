@@ -28,6 +28,7 @@ Add `Completed: <YYYY-MM-DD> — <PR URL or merge commit, one per repository>` t
 
 First make sure nothing still runs from the goal's worktrees (dev servers, agents). Then, for each worktree:
 
+- If the Area has a teardown profile for the repository, `docs/development/<Repo>/teardown-worktree.sh` in the Area docs, run it from the worktree with `SOURCE_REPO` and `WORKTREE` set. It removes what the setup profile created outside the worktree, such as the goal's local database. If it fails, stop and report; the worktree stays.
 - `git -C <source-repo> worktree remove <worktree>`. If Git refuses because of uncommitted or untracked changes, stop and ask. Never `--force` without explicit approval.
 
 Then remove the emptied `worktrees/` folder. Do not run `git worktree prune`: `remove` already clears this goal's metadata, and pruning could drop worktrees of other goals that were moved and not yet repaired.

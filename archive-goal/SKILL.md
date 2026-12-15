@@ -38,6 +38,7 @@ LFS, submodules, nested repositories and other unsupported states need separate 
 After successful recovery verification and approved cleanup:
 
 - Recheck the original state; any change invalidates the snapshot.
+- Before removing a worktree, run the Area's teardown profile for its repository if one exists (`docs/development/<Repo>/teardown-worktree.sh`, see `clean-up-goal`); it deletes local service data such as the goal's database, so it needs the same approval as the removal.
 - Remove exact worktrees with `git worktree remove`. Dirty removal using `--force` requires explicit approval. Retain unmerged branches unless their deletion is separately approved; no remote deletion or global pruning.
 - Move records to the agreed destination without overwriting historical evidence. If retaining and moving a worktree, run `git worktree repair` immediately and verify its state.
 - Add `Archived: <date> — <reason>` and the archive location to `GOAL.md`; require a new request to resume.

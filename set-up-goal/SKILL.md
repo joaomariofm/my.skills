@@ -30,12 +30,12 @@ For each repository without a worktree for the goal, create one where the Area d
 
 Prepare each new worktree, and a reused one only if its dependencies are missing or its dependency manifests changed:
 
-- If the Area docs have a setup profile for the repository, run it from the worktree with `SOURCE_REPO` and `WORKTREE` set.
+- If the Area has a setup profile for the repository, run it from the worktree with `SOURCE_REPO` and `WORKTREE` set. A setup profile is `docs/development/<Repo>/setup-worktree.sh` in the Area docs; the Area's `docs/development/README.md` lists them. An Area without `docs/development/` has none.
 - Otherwise, copy the untracked `.env` files from the source repository into the worktree (skip templates such as `.env.example` and files that already exist), then install dependencies with the lockfile's package manager without changing the lockfile. If there is no lockfile, do not install: report it.
 - Never read or print the contents of `.env` files or other secrets.
 - If setup fails, keep the worktree, stop and report the issue.
 - Do not create or edit Area setup profiles unless the user asks.
-- Do nothing else: no migrations, seeds, database resets, app starts or logins.
+- Beyond what the setup profile does, do nothing else: no migrations, seeds, database resets, app starts or logins.
 
 ## Handoff
 
