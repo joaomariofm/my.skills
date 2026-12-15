@@ -52,14 +52,14 @@ Follow the Area tracker rules. Only with the user's go-ahead, close or move the 
 
 ## 7. Delivery report
 
-Before the archive, report the points each developer delivered in the sprint, so the user can compare their own pace with the team's. Read only; change nothing in the tracker.
+Before the archive, report what each person delivered in the sprint, so the user can compare their pace with the team's. Read only; change nothing in the tracker.
 
-- Take every story in the sprint's tracker iteration (all pages), with owners, estimate and workflow state.
-- **Delivered** means work the developers finished, even if QA may still send it back: `Done`, `Ready for Production`, the testing states (`In Testing`) and the ready-for-test states (`Ready for test [Dev]`, `Ready for test [Stg]`). Not delivered: `PR Review`, `In Development`, `Bug Fix Required`, `Blocked`, `New`, `Planned`, `Backlog`, and archived stories.
-- A story with several owners splits its estimate equally between them.
-- Per developer, report the delivered stories and points, ranked by points, with the user's row marked. Also give the delivered stories without an estimate (they lower that person's total) and the points left out in `PR Review`.
-- State the limits: only stories in this iteration count, and a story started in an earlier sprint counts whole here.
-- Save the table as `SPRINT-REPORT.md` in the sprint folder, so it is archived with the sprint.
+- **Source:** every item in the sprint's tracker iteration, cycle or milestone (read all pages), with owners, estimate and state. Without a tracker, use the sprint's goals and their `GOAL.md`.
+- **Delivered:** development is finished and the item was handed on, even if review or QA may still send it back: in testing, ready for release, released or done. Not delivered: not started, in development, in code review, blocked, returned for fixes, cancelled or archived. Use the Area's mapping of tracker states when `AGENTS.md` or its docs define one; otherwise propose one from the workflow's states, ask the user once, and offer to record it for the Area.
+- **Measure:** the tracker's estimate unit (points, hours). An item with several owners splits its estimate equally. Without estimates, count items.
+- **Table:** per person, delivered items and estimate, ranked, with the user's row marked. Add the delivered items without an estimate (they lower that person's total) and the estimate left in code review. With a single person, report only their delivery.
+- **Limits:** only items in this sprint count, and an item started in an earlier sprint counts whole here.
+- Save it as `SPRINT-REPORT.md` in the sprint folder, so it is archived with the sprint.
 
 ## 8. Archive
 
