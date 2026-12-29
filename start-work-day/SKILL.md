@@ -23,6 +23,14 @@ Sessions and `GOAL.md` may be out of date. For each goal that was open:
 - Check its pull requests: state, CI, conflicts, reviews, who can still approve.
 - Check its ticket. In the current sprint, also list the user's other stories, reading all pages.
 
+If the Area's `AGENTS.md` sets a ticket target per sprint, measure the user's pace in the current sprint:
+
+- Count the user's delivered tickets, using the Area's delivered states, and the ones assigned to them that are not delivered yet. Count tickets, not points: estimates vary between people and may be missing.
+- Compare the delivered count with the pace the target asks for: target × working days elapsed ÷ working days in the sprint. Today is not elapsed yet.
+- If the delivered and assigned tickets together are below the target, the sprint needs more tickets, not only more speed.
+
+Without a target, skip this and offer once to record one. Never invent a number or reuse another Area's.
+
 When sources disagree, the live state of Git, the pull request and the tracker wins.
 
 ## 3. Save the state to the goal files
@@ -46,8 +54,9 @@ Then read the files yourself and compare them with steps 1 and 2. A session's re
 Tell the user, briefly:
 
 - what changed since the last session;
+- the sprint pace, when the Area has a target: tickets delivered, target, expected by today, how many per remaining working day reach it, and whether enough tickets are assigned;
 - what is pending per goal, the next step and who it depends on;
-- what fits today, given the sprint's end date, and what probably does not;
+- what fits today, given the sprint's end date, and what probably does not. When the pace is behind, put first the tickets closest to being delivered, without lowering quality or splitting tickets to raise the count;
 - loose ends that belong to no goal.
 
 Then name the sessions to archive and the ones to open, and ask for one approval of both. If the user already approved them in this conversation, do not ask again.
